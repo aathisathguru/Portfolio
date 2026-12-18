@@ -1,0 +1,35 @@
+{
+  "name": "aathi-portfolio",
+  "version": "1.0.0",
+  "description": "Aathi Sathguru M's developer portfolio",
+  "private": true,
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build && node seo.mjs",
+    "preview": "vite preview",
+    "test": "node test.mjs && node configured.test.mjs && node coding.test.mjs",
+    "test:live": "node coding.test.mjs --live"
+  },
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "framer-motion": "^11.18.2",
+    "lucide-react": "^0.468.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "^1.63.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^6.4.6"
+  }
+}
