@@ -1,6 +1,6 @@
 import { chromium } from 'playwright'
 import { preview } from 'vite'
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { profile, credentials, projects, nav, skills } from './src/data.ts'
 
@@ -41,7 +41,6 @@ try {
     '/as.svg',
     '/share.png',
     ...credentials.flatMap((c) => c.files.map((f) => f.url)),
-    profile.resume,
   ].filter(Boolean)
   for (const path of assets) {
     const local = decodeURIComponent('dist' + path)
@@ -61,7 +60,8 @@ try {
     await (await page.request.get(origin + 'robots.txt')).status(),
     200,
   )
-  for (const width of [1920, 1440, 1366, 1080, 1024, 768, 390, 320]) {
+  const resume = 'public/Resume/Aathi_Sathguru_Professional_Resume.pdf'
+  for (const width of [1920, 1440, 1366, 1281, 1081, 1080, 1024, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 })
     await page.goto(origin)
     await page.waitForSelector('h1')
@@ -79,6 +79,30 @@ try {
     await checkWidth()
     const header = await page.locator('header').boundingBox()
     assert(header.height >= 64 && header.height <= 70, 'Header at ' + width)
+    const menu = page.getByLabel('Navigation', { exact: true })
+    if (width <= 1080) await menu.click()
+    const download = page.locator('header a[download]:visible')
+    if (existsSync(resume)) {
+      const box = await download.boundingBox()
+      assert(box && box.x >= header.x && box.x + box.width <= header.x + header.width)
+      if (width > 1080) {
+        const contact = await page.locator('.nav-actions a[href="#contact"]').boundingBox()
+        assert.equal(contact.x - box.x - box.width, 12)
+        assert.equal(contact.height, box.height)
+        const navBox = await page.locator('nav').boundingBox()
+        assert(navBox.x + navBox.width < box.x, 'Navbar spacing at ' + width)
+      }
+      const pending = page.waitForEvent('download')
+      await download.press('Enter')
+      const file = await pending
+      assert.equal(file.suggestedFilename(), 'Aathi_Sathguru_Resume.pdf')
+      assert.deepEqual(readFileSync(await file.path()), readFileSync(resume))
+      assert.equal(page.url(), origin)
+    } else {
+      assert.equal(await download.count(), 0)
+      if (width <= 1080) await menu.click()
+    }
+    await page.locator('.drawer').waitFor({ state: 'detached' })
     const events = await page.locator('.events').evaluate((list) => {
       const bounds = list.getBoundingClientRect()
       const axis = bounds.left + parseFloat(getComputedStyle(list, '::before').left)

@@ -65,7 +65,6 @@ export const categories = [
 ]
 export const profile = {
   photo: '/aathi.png',
-  resume: '',
   phone: '+91 62824 53839',
   title: 'Aathi Sathguru M',
   designation: 'Aspiring Software Developer & AI Engineer',

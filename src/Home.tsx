@@ -196,9 +196,16 @@ export default function Home() {
       </a>
     </div>
   )
-  const resume = profile.resume && (
-    <a className="btn" download href={profile.resume}>
-      <Download /> Download Resume
+  const resume = import.meta.env.RESUME_AVAILABLE && (
+    <a
+      className="btn primary"
+      href="/Aathi_Sathguru_Resume.pdf"
+      download="Aathi_Sathguru_Resume.pdf"
+      aria-label="Download Resume (PDF)"
+      onClick={() => toggle(false)}
+    >
+      <Download aria-hidden="true" />
+      <span><span className="download-label">Download </span>Resume</span>
     </a>
   )
   const brand = (
@@ -218,11 +225,12 @@ export default function Home() {
       >
         {brand}
         <nav>{links(true)}</nav>
-        {resume || (
+        <div className="nav-actions">
+          {resume}
           <a className="btn" href="#contact">
             <Mail /> Get in touch
           </a>
-        )}
+        </div>
         <button
           className="mobile"
           aria-expanded={open}
@@ -262,11 +270,9 @@ export default function Home() {
               <a className="btn primary" href="#projects">
                 View My Projects <ArrowRight />
               </a>
-              {resume || (
-                <a className="btn" href="#about">
-                  About Me <ArrowDown />
-                </a>
-              )}
+              <a className="btn" href="#about">
+                About Me <ArrowDown />
+              </a>
             </div>
             {social}
           </motion.div>
