@@ -199,8 +199,8 @@ export default function Home() {
   const resume = import.meta.env.RESUME_AVAILABLE && (
     <a
       className="btn primary"
-      href="/Aathi_Sathguru_Resume.pdf"
-      download="Aathi_Sathguru_Resume.pdf"
+      href="/Resume/Aathi_Sathguru_Professional_Resume.pdf"
+      download="Aathi_Sathguru_Professional_Resume.pdf"
       aria-label="Download Resume (PDF)"
       onClick={() => toggle(false)}
     >

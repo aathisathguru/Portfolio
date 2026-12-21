@@ -95,7 +95,8 @@ try {
       const pending = page.waitForEvent('download')
       await download.press('Enter')
       const file = await pending
-      assert.equal(file.suggestedFilename(), 'Aathi_Sathguru_Resume.pdf')
+      assert.equal(file.suggestedFilename(), 'Aathi_Sathguru_Professional_Resume.pdf')
+      assert.deepEqual(readFileSync(await file.path()), readFileSync('public/Resume/Aathi_Sathguru_Professional_Resume.pdf'))
       assert.deepEqual(readFileSync(await file.path()), readFileSync(resume))
       assert.equal(page.url(), origin)
     } else {
