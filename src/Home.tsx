@@ -196,11 +196,13 @@ export default function Home() {
       </a>
     </div>
   )
+  const resumeUrl: string =
+    import.meta.env.RESUME_URL || '/Resume/Aathi_Sathguru_Professional_Resume.pdf'
   const resume = import.meta.env.RESUME_AVAILABLE && (
     <a
       className="btn primary"
-      href="/Resume/Aathi_Sathguru_Professional_Resume.pdf"
-      download="Aathi_Sathguru_Professional_Resume.pdf"
+      href={resumeUrl}
+      download={resumeUrl.split('/').pop()}
       aria-label="Download Resume (PDF)"
       onClick={() => toggle(false)}
     >

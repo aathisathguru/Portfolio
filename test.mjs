@@ -36,11 +36,13 @@ try {
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     )
+  const resume = 'public/Resume/Aathi_Sathguru_Professional_Resume.pdf'
   const assets = [
     profile.photo,
     '/as.svg',
     '/share.png',
     ...credentials.flatMap((c) => c.files.map((f) => f.url)),
+    existsSync(resume) && '/Resume/Aathi_Sathguru_Professional_Resume.pdf',
   ].filter(Boolean)
   for (const path of assets) {
     const local = decodeURIComponent('dist' + path)
@@ -60,7 +62,6 @@ try {
     await (await page.request.get(origin + 'robots.txt')).status(),
     200,
   )
-  const resume = 'public/Resume/Aathi_Sathguru_Professional_Resume.pdf'
   for (const width of [1920, 1440, 1366, 1281, 1081, 1080, 1024, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 })
     await page.goto(origin)
@@ -92,11 +93,15 @@ try {
         const navBox = await page.locator('nav').boundingBox()
         assert(navBox.x + navBox.width < box.x, 'Navbar spacing at ' + width)
       }
+      assert.equal(
+        await download.getAttribute('href'),
+        '/Resume/Aathi_Sathguru_Professional_Resume.pdf',
+      )
       const pending = page.waitForEvent('download')
-      await download.press('Enter')
+      if (width === 1440 || width === 390) await download.click()
+      else await download.press('Enter')
       const file = await pending
       assert.equal(file.suggestedFilename(), 'Aathi_Sathguru_Professional_Resume.pdf')
-      assert.deepEqual(readFileSync(await file.path()), readFileSync('public/Resume/Aathi_Sathguru_Professional_Resume.pdf'))
       assert.deepEqual(readFileSync(await file.path()), readFileSync(resume))
       assert.equal(page.url(), origin)
     } else {
