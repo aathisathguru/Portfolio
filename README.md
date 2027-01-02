@@ -94,6 +94,8 @@ Create a form in Formspree, verify the recipient and set `VITE_FORMSPREE_FORM_ID
 4. Deploy from the repository so Netlify includes the serverless function. A static upload of `dist/` alone omits the activity API.
 5. Verify a direct case-study reload, certificate downloads, sitemap, canonical URLs and JSON from `/api/leetcode?year=0`. Confirm contact delivery in the recipient inbox.
 
+`netlify.toml` excludes only `VITE_SITE_URL` from secret scanning because the public site origin is intentionally included in the résumé and SEO metadata. Secret scanning remains enabled for other variables.
+
 ## Credits
 
 Project references include [Phoenix AI](https://github.com/AAKAS-07/phoenix-ai), [EchoCalc](https://github.com/aathisathguru/EchoCalc), [AIMDS](https://github.com/aathisathguru/AIMDS) and [StockMaster](https://github.com/aathisathguru/Oodo).
